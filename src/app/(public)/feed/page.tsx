@@ -49,7 +49,6 @@ export default async function Feed({
 
   return (
     <div className="d-surface">
-      <div className="d-bg" aria-hidden="true" />
       <div className="d-shell">
         <div className="d-bar">
           <div className="d-seg" aria-label="Bảng tin">

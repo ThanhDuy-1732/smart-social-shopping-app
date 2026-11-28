@@ -1,11 +1,25 @@
 import { PwaControls } from "@/components/pwa-controls";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SessionNav } from "@/components/session-nav";
 import { SiteNavigation } from "@/components/site-navigation";
 
-export const viewport: Viewport = { themeColor: "#fff1eb" };
+const fontSans = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+  variable: "--font-mono",
+});
+
+export const viewport: Viewport = { themeColor: "#f4f2fb" };
 export const metadata: Metadata = {
   icons: {
     icon: { url: "/brand/app-icon-32.png", sizes: "32x32", type: "image/png" },
@@ -26,7 +40,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" className={`${fontSans.variable} ${fontMono.variable}`}>
       <body>
         <a className="skip button" href="#content">
           Đến nội dung chính

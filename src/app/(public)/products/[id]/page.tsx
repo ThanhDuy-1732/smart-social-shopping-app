@@ -1,5 +1,5 @@
 import { listFeed } from "@/modules/social/queries";
-import { PostCard } from "@/components/post-card";
+import { CommunityPostCard } from "@/components/community-post-card";
 import { ActivityView } from "@/components/activity-view";
 import { listLists } from "@/modules/discovery/service";
 import { saveProductToList } from "@/app/(account)/lists/actions";
@@ -176,9 +176,15 @@ export default async function Product({
       <section className="section">
         <h2>Trải nghiệm có gắn sản phẩm này</h2>
         {related.items.length ? (
-          related.items.map((post) => (
-            <PostCard key={post.id} post={post} signedIn={Boolean(actor)} />
-          ))
+          <div className="d-cards">
+            {related.items.map((post) => (
+              <CommunityPostCard
+                key={post.id}
+                post={post}
+                signedIn={Boolean(actor)}
+              />
+            ))}
+          </div>
         ) : (
           <p>Chưa có bài chia sẻ liên quan đang hiển thị.</p>
         )}

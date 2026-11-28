@@ -93,7 +93,6 @@ export default async function Search({
 
   return (
     <div className="d-surface">
-      <div className="d-bg" aria-hidden="true" />
       {actor && q.q && <ActivityView kind="search" targetId={q.q} />}
 
       <section className="d-search-hero">

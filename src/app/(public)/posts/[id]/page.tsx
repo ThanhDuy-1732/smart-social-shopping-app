@@ -3,7 +3,7 @@ import { ReportForm } from "@/components/report-form";
 import { notFound } from "next/navigation";
 import { optionalActor } from "@/server/optional-actor";
 import { getPost } from "@/modules/social/queries";
-import { PostCard } from "@/components/post-card";
+import { CommunityPostCard } from "@/components/community-post-card";
 import { ActionForm } from "@/components/action-form";
 import { socialAction, deletePostAction } from "../../feed/actions";
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export default async function Post({
   if (!post) notFound();
   return (
     <div style={{ maxWidth: 800, margin: "auto" }}>
-      <PostCard post={post} signedIn={Boolean(actor)} />
+      <CommunityPostCard post={post} signedIn={Boolean(actor)} />
       {actor && <ActivityView kind="post" targetId={post.id} />}
       <section className="panel">
         <h2>Bình luận</h2>

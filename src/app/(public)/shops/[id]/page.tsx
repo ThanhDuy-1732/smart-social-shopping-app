@@ -3,7 +3,7 @@ import { ReportForm } from "@/components/report-form";
 import { notFound } from "next/navigation";
 import { db } from "@/server/db";
 import { searchCatalog } from "@/modules/catalog/queries";
-import { ProductGrid } from "@/components/product-grid";
+import { CatalogGrid } from "@/components/catalog-grid";
 export const dynamic = "force-dynamic";
 export default async function Shop({
   params,
@@ -30,7 +30,7 @@ export default async function Shop({
       </div>
       {actor && <ReportForm kind="shop" targetId={shop.id} />}
       {result.items.length ? (
-        <ProductGrid items={result.items} />
+        <CatalogGrid items={result.items} />
       ) : (
         <div className="panel empty">
           <h2>Gian hàng đang chuẩn bị sản phẩm</h2>

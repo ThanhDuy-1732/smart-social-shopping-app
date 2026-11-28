@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { optionalActor } from "@/server/optional-actor";
 import { getPublicProfile, listFeed } from "@/modules/social/queries";
-import { PostCard } from "@/components/post-card";
+import { CommunityPostCard } from "@/components/community-post-card";
 import { ActionForm } from "@/components/action-form";
 import { socialAction } from "../../feed/actions";
 export const dynamic = "force-dynamic";
@@ -74,9 +74,15 @@ export default async function Profile({
         )}
       </section>
       <section style={{ maxWidth: 800 }}>
-        {posts.items.map((post) => (
-          <PostCard key={post.id} post={post} signedIn={Boolean(actor)} />
-        ))}
+        <div className="d-cards">
+          {posts.items.map((post) => (
+            <CommunityPostCard
+              key={post.id}
+              post={post}
+              signedIn={Boolean(actor)}
+            />
+          ))}
+        </div>
         {!posts.items.length && (
           <p className="muted">Chưa có bài chia sẻ công khai.</p>
         )}
